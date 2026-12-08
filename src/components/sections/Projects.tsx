@@ -5,6 +5,7 @@ import { SectionHeading } from '../ornament/SectionHeading';
 import { Mount, PendingMount } from '../ornament/Mount';
 import { Loading, LoadError } from '../ornament/Pending';
 import { useCms } from '../../lib/useCms';
+import { Project } from '../../network/model/Project';
 import { getProjects } from '../../network/client/getProjects';
 import { getTimeline } from '../../network/client/getTimeline';
 import { formatRange, liveLabel, roleFor, splitList } from '../../lib/record';
@@ -123,7 +124,8 @@ const Links = styled.div`
   }
 `;
 
-const isAndroid = (techused: string) => /android/i.test(techused);
+// Newest first; records without a date go last (the CMS puts nulls first when descending).
+const byYearDesc = (a: Project, b: Project) => (b.year ?? '').localeCompare(a.year ?? '');
 
 const Projects = () => {
   const projects = useCms('projects', getProjects);
@@ -141,7 +143,7 @@ const Projects = () => {
       {projects.status === 'ready' && (
         <List>
           {[...projects.data]
-            .sort((a, b) => Number(isAndroid(b.techused)) - Number(isAndroid(a.techused)))
+            .sort(byYearDesc)
             .map((project) => {
               const role = roleFor(project, roles);
               const title = project.title.trim();
@@ -177,7 +179,7 @@ const Projects = () => {
                         </a>
                       )}
                       {!project.liveurl && !project.githuburl && (
-                        <span className="pending">Release pending</span>
+                        <span className="pending">Coming soon</span>
                       )}
                       {project.githuburl && (
                         <a href={project.githuburl} target="_blank" rel="noopener noreferrer">

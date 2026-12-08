@@ -5,13 +5,14 @@ import datoCMSClient from './datoCMSClient';
 
 const GET_PROJECTS = `
   query {
-    allProjects(orderBy: title_ASC) {
+    allProjects(orderBy: year_DESC) {
       id
       title
       description
       techused
       liveurl
       githuburl
+      year
       image {
         url
       }
@@ -29,6 +30,7 @@ export async function getProjects(): Promise<Project[]> {
     techused: project.techused ?? '',
     liveurl: project.liveurl ?? '',
     githuburl: project.githuburl ?? '',
+    year: project.year ?? null,
     image: project.image?.url ? project.image : null,
   }));
 }

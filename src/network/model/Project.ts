@@ -5,5 +5,6 @@ export interface Project {
     techused: string;
     liveurl: string;
     githuburl: string;
+    year: string | null;
     image: { url: string } | null;
   }

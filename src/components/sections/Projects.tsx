@@ -177,7 +177,7 @@ const Projects = () => {
                         </a>
                       )}
                       {!project.liveurl && !project.githuburl && (
-                        <span className="pending">Release pending</span>
+                        <span className="pending">Coming soon</span>
                       )}
                       {project.githuburl && (
                         <a href={project.githuburl} target="_blank" rel="noopener noreferrer">
